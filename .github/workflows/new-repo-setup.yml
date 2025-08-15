@@ -1,0 +1,24 @@
+name: New Repository Setup 🎉
+
+# This workflow runs when a new repository, branch, or tag is created
+on: create
+
+jobs:
+  run-on-repository-creation:
+    # This job only runs if the 'create' event was for a repository
+    if: github.event.ref_type == 'repository'
+    
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Print a message
+        run: echo "A new repository named '${{ github.event.repository.name }}' was just created!"
+
+      # You can add more steps here to perform actions on the new repository.
+      # For example, you could clone it, add a default issue, or call an external API.
+      # Note: The new repository will be empty at this point.
+      - name: Show new repository details
+        run: |
+          echo "Repository Name: ${{ github.event.repository.name }}"
+          echo "Default Branch: ${{ github.event.master_branch }}"
+          echo "Full Name: ${{ github.event.repository.full_name }}"
